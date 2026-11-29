@@ -8,4 +8,16 @@ return [
     'incident' => ['flood' => 'Banjir', 'fire' => 'Kebakaran', 'fallen_tree' => 'Pohon Tumbang',
                    'road_damage' => 'Jalan Rusak', 'power_outage' => 'Listrik Padam', 'other' => 'Lainnya'],
     'report_status' => ['pending' => 'Menunggu diperiksa', 'verified' => 'Terverifikasi', 'rejected' => 'Ditolak', 'resolved' => 'Selesai'],
+
+    // ---- Fitur vendor ----
+    'availability' => ['available' => 'Tersedia', 'taking_break' => 'Sedang Istirahat', 'unavailable' => 'Tidak Tersedia'],
+    'inquiry_types' => [
+        'still_selling'     => 'Apakah masih berjualan?',
+        'product_available' => 'Apakah produk ini masih tersedia?',
+        'place_order'       => 'Saya ingin memesan',
+        'delivery_request'  => 'Apakah bisa diantar ke tempat saya?',
+    ],
+    'poke_status' => ['pending' => 'Menunggu', 'accepted' => 'Diterima', 'declined' => 'Ditolak', 'cancelled' => 'Dibatalkan', 'expired' => 'Kedaluwarsa'],
+    'checkin_hours' => 2,     // lokasi check-in dianggap terkini selama jam ini
+    'chat_enabled' => true,   // set false jika chat belum dipakai
 ];

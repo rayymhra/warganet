@@ -11,12 +11,16 @@ class AuthController extends Controller {
         $c = $r->validate(['email' => 'required|email', 'password' => 'required']);
         if (!Auth::attempt($c, $r->boolean('remember'))) return back()->withErrors(['email' => 'Email atau kata sandi salah.'])->onlyInput('email');
         $r->session()->regenerate();
-        return redirect(Auth::user()->role === 'admin' ? '/admin/dashboard' : '/resident/dashboard');
+        return redirect(match (Auth::user()->role) {
+            'admin' => '/admin/dashboard',
+            'vendor' => '/vendor/dashboard',
+            default => '/resident/dashboard',
+        });
     }
     public function registerForm() { return view('auth.register'); }
     public function register(Request $r) {
         $d = $r->validate(['name' => 'required|max:100', 'email' => 'required|email|unique:users', 'phone' => 'nullable|max:20', 'password' => 'required|min:8|confirmed']);
-        // role is never read from input: new accounts are always residents
+        // role tidak pernah dibaca dari input: akun baru selalu warga. Akun vendor dibuat oleh pengurus.
         $u = User::create(['name' => $d['name'], 'email' => $d['email'], 'password' => Hash::make($d['password'])]);
         $u->forceFill(['role' => 'resident', 'phone' => $d['phone'] ?? null])->save();
         Auth::login($u);

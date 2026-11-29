@@ -1,6 +1,6 @@
 <?php
 namespace App\Http\Controllers;
-use App\Models\{Schedule, Announcement, IncidentReport, Business};
+use App\Models\{Schedule, Announcement, IncidentReport, Business, Poke};
 use App\Services\ExternalAlertService;
 use Illuminate\Http\Request;
 
@@ -25,16 +25,24 @@ class PublicController extends Controller {
         return view('announcements', ['items' => $q->orderByDesc('is_important')->latest('published_at')->limit(50)->get()]);
     }
     public function alerts(ExternalAlertService $ext) {
-        // Community-verified (public) data only exposes non-identifying fields in the view.
         return view('alerts', [
             'community' => IncidentReport::where('verification_status', 'verified')->latest()->limit(50)->get(),
             'external' => $ext->latest(),
         ]);
     }
     public function businesses(Request $r) {
-        $q = Business::where('status', 'published');
+        $q = Business::with('latestCheckIn')->where('status', 'published');
         if ($r->q) $q->where(fn ($x) => $x->where('name', 'like', "%{$r->q}%")->orWhere('description', 'like', "%{$r->q}%"));
         if ($r->category) $q->where('category', $r->category);
+        if ($r->availability) $q->where('availability_status', $r->availability);
         return view('businesses', ['items' => $q->limit(50)->get(), 'cats' => Business::distinct()->pluck('category')]);
+    }
+    public function business(Request $r, Business $business) {
+        abort_unless($business->status === 'published', 404);
+        $business->load('latestCheckIn');
+        $myPokes = auth()->check() && auth()->user()->role === 'resident'
+            ? Poke::with('conversation')->where('business_id', $business->id)->where('resident_id', auth()->id())->latest()->limit(3)->get()
+            : collect();
+        return view('business-show', ['b' => $business, 'myPokes' => $myPokes]);
     }
 }
