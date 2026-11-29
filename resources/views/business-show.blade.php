@@ -46,9 +46,7 @@
             Jam buka: {{ $b->operating_hours }}
           </div>
         @endif
-        @if($b->phone)
-          <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $b->phone) }}" target="_blank" rel="noopener" class="btn-pill btn-pill-subtle btn-pill-sm mt-2">Hubungi lewat WhatsApp</a>
-        @endif
+      
       </div>
     </div>
 
