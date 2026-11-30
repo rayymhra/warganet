@@ -35,15 +35,4 @@ WargaNet uses a decoupled hybrid architecture separating standard transactional 
 <img src="./img/lima.png" width="100%" alt="Header Banner">
 <img src="./img/enam.png" width="100%" alt="Header Banner">
 
-## Repository Structure
 
-```text
-warganet/
-├── web-app/                  # Laravel web application (CRUD, dashboards, EAS map UI)
-├── ai-microservice/          # Python FastAPI server & Qwen2.5-3B triage engine
-│   ├── serverai.py           # Main FastAPI endpoint (/analisis)
-│   └── sandbox_tests/        # Synthetic incident scenarios & benchmark scripts
-└── docs/                     # Proposal, field research, diagrams, and demo assets
-    ├── field-research/       # Survey summary (N=45) & anonymized interview notes
-    ├── diagrams/             # System architecture & data flow diagrams
-    └── demo/                 # UI screenshots & end-to-end walkthrough video
