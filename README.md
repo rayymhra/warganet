@@ -21,8 +21,8 @@ WargaNet is a web-based neighborhood information and community alert platform de
 
 WargaNet uses a decoupled hybrid architecture separating standard transactional CRUD operations from AI inference workloads:
 
-* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Laravel Blade
-* **Web Backend & Database:** PHP (Laravel), Eloquent ORM, MySQL
+* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Laravel 
+* **Web Backend & Database:** PHP (Laravel), MySQL
 * **AI & Sandbox Microservice:** Python, FastAPI (`serverai.py`), local **Qwen2.5-3B** LLM (prompt-engineered 3-level triage: `Normal`, `Waspada`, `Darurat`)
 
 ---
