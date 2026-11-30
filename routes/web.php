@@ -33,6 +33,8 @@ Route::middleware(['auth', CheckRole::class . ':resident'])->prefix('resident')-
     Route::patch('/pokes/{poke}/cancel', [ResidentPoke::class, 'cancel']);
     Route::get('/conversations/{conversation}', [ConversationController::class, 'show']);
     Route::post('/conversations/{conversation}/messages', [ConversationController::class, 'send'])->middleware('throttle:30,1');
+    Route::get('/vendor-application', [\App\Http\Controllers\Resident\VendorApplicationController::class, 'create']);
+Route::post('/vendor-application', [\App\Http\Controllers\Resident\VendorApplicationController::class, 'store']);
 });
 
 // ---- Vendor ----
@@ -52,7 +54,10 @@ Route::middleware(['auth', CheckRole::class . ':vendor'])->prefix('vendor')->gro
 
 // ---- Pengurus ----
 $crud = ['schedules', 'announcements', 'businesses'];
-Route::middleware(['auth', CheckRole::class . ':admin'])->prefix('admin')->group(function () use ($crud) {
+Route::middleware(['auth', CheckRole::class . ':admin'])->prefix('admin')->group(function () use ($crud) { 
+    Route::get('/vendor-applications', [\App\Http\Controllers\Admin\VendorApplicationController::class, 'index']);
+Route::patch('/vendor-applications/{application}/approve', [\App\Http\Controllers\Admin\VendorApplicationController::class, 'approve']);
+Route::patch('/vendor-applications/{application}/reject', [\App\Http\Controllers\Admin\VendorApplicationController::class, 'reject']);
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/reports', [AdminReport::class, 'index']);
     Route::get('/reports/{report}', [AdminReport::class, 'show']);
