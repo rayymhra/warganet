@@ -51,10 +51,17 @@
     </div>
 
     <div class="app-card p-3">
+      @if($b->service_type === 'fixed')
+  <div class="app-card p-3">
+    <div class="app-card-header mb-2"><h2 class="app-card-title">Lokasi Usaha</h2></div>
+    <p class="small text-muted mb-0">{{ $b->address }}</p>
+  </div>
+@else
       <div class="app-card-header mb-2">
         <h2 class="app-card-title">Lokasi Penjual Saat Ini</h2>
         @if($ci)<span class="small text-muted font-monospace">Check-in {{ $ci->checked_in_at->translatedFormat('d M Y · H:i') }} WIB</span>@endif
       </div>
+      @endif
 
       @if($state === 'current')
         <p class="small text-muted mb-2">
@@ -137,7 +144,7 @@
 @endsection
 
 @push('js')
-@if($state === 'current')
+@if($b->service_type === 'mobile' && $state === 'current')
 <script>
   const m = L.map('map', { scrollWheelZoom: false }).setView([{{ (float) $ci->latitude }}, {{ (float) $ci->longitude }}], 16);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(m);

@@ -47,6 +47,14 @@
             <input id="phone" name="phone" class="form-control-pill" value="{{ old('phone', $b->phone) }}">
           </div>
         </div>
+        <div class="mb-3">
+  <label class="form-label fw-bold small text-dark" for="service_type">Jenis usaha</label>
+  <select id="service_type" name="service_type" class="form-select-pill">
+    @foreach(config('warganet.service_types') as $k => $v)
+      <option value="{{ $k }}" @selected(old('service_type', $b->service_type) === $k)>{{ $v }}</option>
+    @endforeach
+  </select>
+</div>
         <div class="form-check mb-3">
           <input class="form-check-input" type="checkbox" name="delivery_available" value="1" id="delivery_available" @checked(old('delivery_available', $b->delivery_available))>
           <label class="form-check-label small fw-bold text-dark" for="delivery_available">Saya menerima pertanyaan soal antar</label>

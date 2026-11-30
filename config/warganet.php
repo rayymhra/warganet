@@ -8,6 +8,7 @@ return [
     'incident' => ['flood' => 'Banjir', 'fire' => 'Kebakaran', 'fallen_tree' => 'Pohon Tumbang',
                    'road_damage' => 'Jalan Rusak', 'power_outage' => 'Listrik Padam', 'other' => 'Lainnya'],
     'report_status' => ['pending' => 'Menunggu diperiksa', 'verified' => 'Terverifikasi', 'rejected' => 'Ditolak', 'resolved' => 'Selesai'],
+    'service_types' => ['fixed' => 'Tetap (punya alamat/lokasi usaha)', 'mobile' => 'Keliling (berpindah-pindah)'],
 
     // ---- Fitur vendor ----
     'availability' => ['available' => 'Tersedia', 'taking_break' => 'Sedang Istirahat', 'unavailable' => 'Tidak Tersedia'],

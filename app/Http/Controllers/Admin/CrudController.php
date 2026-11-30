@@ -35,6 +35,7 @@ class CrudController extends Controller {
         $r['status'] = 'required|in:' . implode(',', array_keys($c['status']));
         if ($c['model'] === Business::class) {
             $r['image'] = 'nullable|image|max:2048';
+            $r['service_type'] = 'required|in:' . implode(',', array_keys(config('warganet.service_types')));
             $r['user_id'] = ['nullable', Rule::exists('users', 'id')->where('role', 'vendor'), Rule::unique('businesses', 'user_id')->ignore($id)];
         }
         return $r;

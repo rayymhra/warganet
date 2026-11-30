@@ -76,6 +76,14 @@
       </div>
 
       @if($isBiz)
+      <div class="col-md-6">
+  <label class="form-label fw-bold small text-dark" for="service_type">Jenis usaha</label>
+  <select id="service_type" name="service_type" class="form-select-pill">
+    @foreach(config('warganet.service_types') as $k => $v)
+      <option value="{{ $k }}" @selected(old('service_type', $row?->service_type ?? 'fixed') === $k)>{{ $v }}</option>
+    @endforeach
+  </select>
+</div>
         <div class="col-md-6">
           <label class="form-label fw-bold small text-dark" for="user_id">Akun Vendor Pemilik (opsional)</label>
           <select id="user_id" name="user_id" class="form-select-pill">

@@ -33,7 +33,7 @@
       <div class="stat-icon-circle"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div class="stat-label mb-1">Lokasi</div>
       <div class="fw-bold" style="font-family: var(--font-display);">
-        {{ ['current' => 'Terkini', 'expired' => 'Kedaluwarsa', 'none' => 'Belum check-in'][$state] }}
+        {{ $b->service_type === 'mobile' ? ['current' => 'Terkini', 'expired' => 'Kedaluwarsa', 'none' => 'Belum check-in'][$state] : 'Lokasi tetap' }}
       </div>
     </div>
   </div>
@@ -61,6 +61,7 @@
       </form>
     </div>
 
+    @if($b->service_type === 'mobile')
     <div class="app-card">
       <div class="app-card-header mb-2">
         <h2 class="app-card-title">Lokasi Saat Ini</h2>
@@ -80,6 +81,7 @@
         <div class="small text-muted">Anda belum pernah check-in. Check-in saat mulai berjualan agar warga tahu lokasi Anda.</div>
       @endif
     </div>
+    @endif
   </div>
 
   <div class="col-lg-6">
