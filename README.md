@@ -34,5 +34,7 @@ WargaNet uses a decoupled hybrid architecture separating standard transactional 
 <img src="./img/empat.png" width="100%" alt="Header Banner">
 <img src="./img/lima.png" width="100%" alt="Header Banner">
 <img src="./img/enam.png" width="100%" alt="Header Banner">
-
+<img src="./img/delapan.png" width="100%" alt="Header Banner">
+<img src="./img/sembilna.png" width="100%" alt="Header Banner">
+<img src="./img/sepuluh.png" width="100%" alt="Header Banner">
 
