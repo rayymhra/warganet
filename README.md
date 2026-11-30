@@ -28,12 +28,12 @@ WargaNet uses a decoupled hybrid architecture separating standard transactional 
 ---
 
 ## **Quick Overview**
-<img src="./img/satu.jpg" width="100%" alt="Header Banner">
-<img src="./img/dua.jpg" width="100%" alt="Header Banner">
-<img src="./img/tiga.jpg" width="100%" alt="Header Banner">
-<img src="./img/empat.jpg" width="100%" alt="Header Banner">
-<img src="./img/lima.jpg" width="100%" alt="Header Banner">
-<img src="./img/enam.jpg" width="100%" alt="Header Banner">
+<img src="./img/satu.png" width="100%" alt="Header Banner">
+<img src="./img/dua.png" width="100%" alt="Header Banner">
+<img src="./img/tiga.png" width="100%" alt="Header Banner">
+<img src="./img/empat.png" width="100%" alt="Header Banner">
+<img src="./img/lima.png" width="100%" alt="Header Banner">
+<img src="./img/enam.png" width="100%" alt="Header Banner">
 
 ## Repository Structure
 
