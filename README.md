@@ -1,66 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# WargaNet — Digital Neighborhood Information & Community Alert Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Team Suryakanta** | **STACK 2026 (GDGoC ITB)** — *Case 2: Stronger Communities and Everyday Services*
 
-## About Laravel
+WargaNet is a web-based neighborhood information and community alert platform designed to eliminate erratic public service schedules, fragmented WhatsApp group announcements, delayed local hazard awareness, and uncertainty around local micro-vendor (UMKM/PKL) availability.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Key Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Real-Time Public Service Scheduling Hub**
+   Centralized bulletin board allowing RT/RW administrators to create, update, and toggle live operational statuses (`Open`, `Delayed`, `Closed`) for routine services such as waste collection and Posyandu health sessions.
+2. **AI-Powered Incident Triage & Emergency Alert System (EAS)**
+   Residents submit local incident reports (e.g., localized flooding, power outages, fallen trees) which are forwarded via REST API to a local **Qwen2.5-3B** inference microservice. Reports classified as `Darurat` (Emergency)—alongside advisories from **BMKG** and **PLN**—trigger platform-wide alert banners and color-coded hazard zones on an interactive map.
+3. **Status-First Micro-Enterprise & Vendor Directory**
+   Displays live operational availability for local UMKM/PKL without draining vendors' phone batteries via continuous background GPS. Includes a lightweight **Poke** mechanism allowing residents to signal interest and vendors to reply with their current spot.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## System Architecture & Tech Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+WargaNet uses a decoupled hybrid architecture separating standard transactional CRUD operations from AI inference workloads:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Laravel Blade
+* **Web Backend & Database:** PHP (Laravel), Eloquent ORM, MySQL
+* **AI & Sandbox Microservice:** Python, FastAPI (`serverai.py`), local **Qwen2.5-3B** LLM (prompt-engineered 3-level triage: `Normal`, `Waspada`, `Darurat`)
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## **Quick Overview**
+<img src="./img/satu.jpg" width="100%" alt="Header Banner">
+<img src="./img/dua.jpg" width="100%" alt="Header Banner">
+<img src="./img/tiga.jpg" width="100%" alt="Header Banner">
+<img src="./img/empat.jpg" width="100%" alt="Header Banner">
+<img src="./img/lima.jpg" width="100%" alt="Header Banner">
+<img src="./img/enam.jpg" width="100%" alt="Header Banner">
 
-### Premium Partners
+## Repository Structure
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+warganet/
+├── web-app/                  # Laravel web application (CRUD, dashboards, EAS map UI)
+├── ai-microservice/          # Python FastAPI server & Qwen2.5-3B triage engine
+│   ├── serverai.py           # Main FastAPI endpoint (/analisis)
+│   └── sandbox_tests/        # Synthetic incident scenarios & benchmark scripts
+└── docs/                     # Proposal, field research, diagrams, and demo assets
+    ├── field-research/       # Survey summary (N=45) & anonymized interview notes
+    ├── diagrams/             # System architecture & data flow diagrams
+    └── demo/                 # UI screenshots & end-to-end walkthrough video
